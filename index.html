@@ -1,0 +1,286 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MangoAI · Diagnóstico web</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="css/sidebar.css"><link rel="stylesheet" href="css/diagnostico.css"><link rel="stylesheet" href="css/sesion.css"><link rel="stylesheet" href="css/historial.css"><link rel="stylesheet" href="css/cultivos.css"><link rel="stylesheet" href="css/gestion.css"><link rel="stylesheet" href="css/analitica.css"><link rel="stylesheet" href="css/administracion.css"></head><body>
+    <div id="estadoSesion" class="session-status" role="status" aria-live="polite">Verificando sesión de MangoAI… <a href="login.html">Ir al inicio de sesión</a></div>
+<div class="app" id="appPrivada" hidden>
+        <aside class="sidebar" id="menuLateral"><div class="brand"><div class="brand-icon">🥭</div><div><div class="brand-title">MangoAI</div><div class="brand-subtitle">Sistema IA</div></div></div><div class="menu-section">MENÚ PRINCIPAL</div><nav class="menu" aria-label="Navegación principal"><a aria-disabled="true" title="Pendiente de migración"><span>🏠</span><span>Dashboard</span></a><a aria-disabled="true" title="Pendiente de migración"><span>🗺️</span><span>Mapa de cultivos</span></a><a href="#cultivos" id="navCultivos"><span>🌳</span><span>Cultivos</span></a><a aria-disabled="true" title="Pendiente de migración"><span>🌿</span><span>Sectores</span></a><a href="#formDiagnostico" id="navDiagnostico" class="active" aria-current="page"><span>🤖</span><span>Diagnóstico IA</span></a><a aria-disabled="true" title="Pendiente de migración"><span>📋</span><span>Casos y seguimiento</span></a><a aria-disabled="true" title="Pendiente de migración"><span>🔔</span><span>Alertas</span></a><a href="#historial" id="navHistorial" data-historial><span>📜</span><span>Historial</span></a><a aria-disabled="true" title="Pendiente de migración"><span>🛡️</span><span>Verificación fitosanitaria</span></a><a aria-disabled="true" title="Pendiente de migración"><span>📊</span><span>Reportes</span></a><a aria-disabled="true" title="Pendiente de migración"><span>⚖️</span><span>Antes y después</span></a><a aria-disabled="true" title="Pendiente de migración"><span>👥</span><span>Usuarios y roles</span></a><a aria-disabled="true" title="Pendiente de migración"><span>⚙️</span><span>Configuración</span></a></nav><div class="sidebar-bottom"><div class="version">MangoAI - Fase 8</div></div></aside>
+
+        <main class="content">
+            <header class="topbar"><button type="button" class="btn mobile-nav" id="menuBtn" aria-controls="menuLateral" aria-expanded="false">☰ Menú</button>
+                <div>
+                    <h1 id="tituloModulo">Diagnóstico de Plagas mediante IA</h1>
+                    <p id="subtituloModulo">Inspección temprana por etapa del cultivo y diagnóstico IA actual.</p>
+                </div>
+                <div class="user-card">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <strong id="usuarioNombre"></strong>
+                        <span id="usuarioRol"></span>
+                        <span><span id="fechaActual"></span></span><button type="button" id="cerrarSesion" class="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="main" id="vistaDiagnostico">
+                <section class="diagnostico-hero" aria-label="Centro de diagnóstico inteligente">
+                    <div>
+                        <div class="hero-eyebrow">🌱 MangoAI · Agricultura inteligente 2026</div>
+                        <h2>Identifica riesgos con inteligencia artificial</h2>
+                        <p>Selecciona un cultivo, carga una fotografía y realiza un diagnóstico o una inspección temprana. Puedes guardar los resultados en Firestore y consultarlos en Historial.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="hero-link primary" href="#formDiagnostico">🤖 Nuevo análisis</a>
+                        <a class="hero-link" href="#historial" data-historial>📋 Ver historial</a>
+                    </div>
+                </section>
+
+                <nav class="mode-rail" aria-label="Herramientas de diagnóstico">
+                    <button type="button" class="mode-tab is-active" id="modeTemprana" aria-pressed="true">
+                        <span class="mode-ico">🌱</span><span><strong>Inspección temprana</strong><small>Etapa, órgano y fotografía</small></span>
+                    </button>
+                    <button type="button" class="mode-tab" id="modeActual" aria-pressed="false">
+                        <span class="mode-ico">🧠</span><span><strong>Diagnóstico IA actual</strong><small>Clasificación del modelo existente</small></span>
+                    </button>
+                    <a class="mode-tab mode-link" aria-disabled="true" title="Pendiente de migración">
+                        <span class="mode-ico">📋</span><span><strong>Inspecciones registradas</strong><small>Revisión y seguimiento pendiente</small></span>
+                    </a>
+                    <a class="mode-tab mode-link" href="#historial" data-historial>
+                        <span class="mode-ico">🗂️</span><span><strong>Historial IA</strong><small>Diagnósticos anteriores</small></span>
+                    </a>
+                </nav>
+                <div class="mode-context" id="modeContext">Registra una inspección por etapa del cultivo y órgano vegetal. Para HOJA, se muestra una clasificación experimental en esta página.</div>
+
+                <div class="phase-note"><strong>Diagnósticos en la nube.</strong> La IA se ejecuta en este navegador. Guarda los resultados de forma explícita en Firestore. Selecciona un cultivo activo y su sector opcional. Las fotografías no se almacenan.</div><div class="resume-panel">
+                    <div class="summary-card">
+                        <div class="metric">
+                            <div class="metric-icon">🖼️</div>
+                            <div>
+                                <div class="metric-title">Imágenes procesadas</div>
+                                <div class="metric-value"><span id="metricCount">0</span></div>
+                                <div class="metric-sub">Solo esta sesión de prueba</div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">🎯</div>
+                            <div>
+                                <div class="metric-title">Confianza promedio del modelo</div>
+                                <div class="metric-value"><span id="metricConfidence">—</span></div>
+                                <div class="metric-sub">Confianza reportada, no exactitud verificada</div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">⏱️</div>
+                            <div>
+                                <div class="metric-title">Tiempo promedio</div>
+                                <div class="metric-value"><span id="metricTime">—</span></div>
+                                <div class="metric-sub">Inferencia real</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="model-card">
+                        <h3>🧠 Modelo IA activo</h3>
+                        <div class="model-name">CNN</div>
+                        <p>CNN MangoNet V2.1 + modelo experimental de hojas · ONNX Runtime Web</p>
+                    </div>
+                </div>
+
+                <div class="steps">
+                    <div class="step active">1. Seleccionar cultivo</div>
+                    <div class="step active">2. Subir imagen</div>
+                    <div class="step active">3. Analizar</div>
+                    <div class="step">4. Resultado</div>
+                </div>
+
+                <div class="grid">
+                    <div class="panel">
+                        <h2>📤 Nueva inspección o diagnóstico</h2>
+
+                        <form id="formDiagnostico" >
+    
+
+                                <p class="form-lead">Selecciona un cultivo registrado y adjunta una imagen clara. Después del análisis podrás guardar el resultado.</p>
+                                <label for="cultivoId">Cultivo</label>
+                                <input id="cultivoId" name="cultivoId" type="text" maxlength="120" placeholder="Nombre o referencia del cultivo" required />
+
+                                <div id="camposTemprana">
+                                    <div style="margin-top:14px">
+                                        <label for="etapa">Etapa del cultivo (inspección temprana)</label>
+                                        <select id="etapa" name="etapa">
+                                            <option value="">Seleccione una etapa</option>
+                                            <option value="BROTACION">Brotación</option>
+                                            <option value="PREFLORACION">Prefloración</option>
+                                            <option value="FLORACION">Floración</option>
+                                            <option value="FRUTO JOVEN">Fruto joven</option>
+                                        </select>
+                                    </div>
+
+                                    <div style="margin-top:14px">
+                                        <label for="organo">Órgano de la planta (inspección temprana)</label>
+                                        <select id="organo" name="organo">
+                                            <option value="">Seleccione un órgano</option>
+                                            <option value="HOJA">Hoja</option>
+                                            <option value="BROTE">Brote</option>
+                                            <option value="INFLORESCENCIA">Inflorescencia</option>
+                                            <option value="FRUTO VERDE">Fruto verde</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="info-text" style="margin-top:14px">
+                                        🌱 Para <strong>HOJA</strong>, MangoAI ofrece una clasificación experimental
+                                        de antracnosis, oídio o apariencia sana, sujeta a verificación fitosanitaria.
+                                        Para brotes, flores y frutos verdes se muestra una inspección pendiente, sin clasificación automática. Puedes registrar la inspección pendiente, sin predicción automática.
+                                    </div>
+
+                                </div><!-- /camposTemprana -->
+
+                                <div id="uploadBox" class="upload-box">
+                                    <h3>Arrastra o selecciona una imagen</h3>
+                                    <p>Formatos permitidos: JPG, PNG, JPEG</p>
+
+                                    <label class="file-button" for="imagenArchivo">📁 Seleccionar imagen</label>
+
+                                    <input class="file-input" id="imagenArchivo" type="file" name="imagenArchivo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+
+                                    <div id="fileName" class="file-name">Ningún archivo seleccionado</div>
+                                    <div id="previewTitle" class="preview-title">Vista previa</div>
+
+                                    <div id="previewWrap" class="preview-wrap">
+                                        <img id="previewImage" alt="Vista previa" />
+                                    </div>
+
+                                    <div id="validationMessage" class="validation-message"></div>
+                                </div>
+
+                                <div class="action-row">
+                                    <button id="btnInspeccion" class="btn" type="submit">
+                                        🌱 Inspección temprana
+                                    </button>
+                                    <button id="btnAnalizar" class="btn btn-secondary is-hidden" type="submit">
+                                        🤖 Diagnóstico IA actual
+                                    </button>
+                                </div>
+                                <button id="btnLimpiar" class="btn btn-secondary" type="button"
+                                        style="margin-top:10px">
+                                    Limpiar imagen
+                                </button>
+                            </form>
+<section id="resultado" class="resultado-temprano web-result" hidden aria-live="polite" tabindex="-1">
+<div class="rt-header"><div><div class="rt-eyebrow">RESULTADO LOCAL</div><h3 class="rt-title" id="resClase"></h3><p class="rt-description" id="resContexto"></p></div><span class="rt-pending">Pendiente de revisión</span></div>
+<div class="rt-info-grid"><div class="rt-info"><span>Confianza del modelo</span><strong id="resConfianza"></strong></div><div class="rt-info"><span>Riesgo orientativo</span><strong id="resRiesgo"></strong></div><div class="rt-info"><span>Procesamiento e inferencia</span><strong id="resTiempo"></strong></div></div>
+<div class="rt-recommendation"><strong>Recomendación</strong><p id="resRecom"></p></div><ul id="resProb"></ul><div class="rt-warning">Resultado preliminar. No sustituye una evaluación fitosanitaria.</div><div class="guardar-resultado"><button type="button" class="btn" id="guardarDiagnostico" disabled>Guardar diagnóstico</button><p id="estadoGuardado" role="status" aria-live="polite">Resultado aún no guardado.</p></div>
+</section>
+                    </div>
+
+                    <div class="panel side-panel">
+                        <h2>🧠 ¿Cómo funciona?</h2>
+                        <div class="info-text">El modelo experimental de hojas analiza imágenes para clasificarlas como Antracnosis, Oídio o Sana. El diagnóstico IA anterior continúa disponible.</div>
+                        <div class="info-text">Las clasificaciones tempranas son siempre preliminares, incluso con confianza alta. Requieren verificación fitosanitaria.</div>
+
+                        <div class="info-list">
+                            <div class="tech-row"><span>Modelo anterior:</span><span>CNN MangoNet V2.1</span></div>
+                            <div class="tech-row"><span>Hojas (experimental):</span><span>MobileNetV2 · 3 clases</span></div>
+                            <div class="tech-row"><span>Framework:</span><span>ONNX Runtime Web</span></div>
+                            <div class="tech-row"><span>Procesamiento:</span><span>Procesamiento RGB en navegador</span></div>
+                            <div class="tech-row"><span>Umbral mínimo:</span><span>60%</span></div>
+                            <a class="side-link" aria-disabled="true" title="Pendiente de migración">↗ Inspecciones y verificación fitosanitaria</a>
+                            <a class="side-link" href="#historial" data-historial>↗ Historial de diagnósticos IA</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+<section class="main" id="vistaHistorial" hidden>
+<div class="diagnostico-hero"><div><div class="hero-eyebrow">MangoAI · Registros en la nube</div><h2>Historial de diagnósticos</h2><p>Resultados preliminares guardados en Firestore. No incluye fotografías.</p></div><div class="hero-actions"><a class="hero-link primary" href="#formDiagnostico" id="volverDiagnostico">Nuevo análisis</a></div></div>
+<div class="panel historial-panel"><div class="historial-head"><div><h2>Registros guardados</h2><p>Ordenados del más reciente al más antiguo · 50 por página.</p></div><button type="button" class="btn" id="recargarHistorial">Actualizar</button></div><p id="estadoHistorial" role="status" aria-live="polite"></p><div class="historial-scroll"><table class="historial-table"><thead><tr><th>Fecha (Perú)</th><th>Cultivo</th><th>Tipo</th><th>Resultado</th><th>Confianza</th><th>Detalle</th></tr></thead><tbody id="filasHistorial"></tbody></table></div><div class="historial-paginacion"><button type="button" class="btn btn-secondary" id="anteriorHistorial" disabled>Anterior</button><span id="paginaHistorial">Página 1</span><button type="button" class="btn btn-secondary" id="siguienteHistorial" disabled>Siguiente</button></div><section id="detalleHistorial" hidden tabindex="-1"><h3>Detalle del registro</h3><dl id="datosHistorial"></dl><button type="button" class="btn btn-secondary" id="cerrarDetalle">Cerrar detalle</button></section></div></section>
+        <section class="main" id="vistaCultivos" hidden>
+<div class="diagnostico-hero">
+<div>
+<div class="hero-eyebrow">MangoAI - Gestion agricola</div>
+<h2>Gestion de cultivos</h2>
+<p>Administra tus unidades de cultivo.</p>
+</div>
+<div class="hero-actions">
+<button class="hero-link primary" id="nuevoCultivo">+ Nuevo cultivo</button>
+</div>
+</div>
+
+<div class="cultivo-kpis">
+<div class="panel">Cultivos activos<strong id="kpiCultivos">0</strong></div>
+<div class="panel">Area activa (ha)<strong id="kpiArea">0</strong></div>
+<div class="panel">Arboles activos<strong id="kpiArboles">0</strong></div>
+</div>
+
+<section class="panel cultivo-panel" id="editorCultivo" hidden>
+<h2 id="tituloEditor">Registrar cultivo</h2>
+<form id="formCultivos">
+<div class="cultivo-grid">
+<label>Nombre del cultivo *
+<input id="cNombre" maxlength="80" required></label>
+<label>Distrito *
+<input id="cDistrito" maxlength="100" required></label>
+<label>Provincia *
+<input id="cProvincia" maxlength="100" required></label>
+<label>Area monitoreada (ha) *
+<input id="cArea" type="number" min="0.01" step="0.01" required></label>
+<label>Cantidad de arboles *
+<input id="cArboles" type="number" min="1" step="1" required></label>
+<label>Estado de riesgo *
+<select id="cRiesgo">
+<option>Activo</option>
+<option>En riesgo</option>
+<option>Crítico</option>
+</select></label>
+<label class="cultivo-full">Observaciones
+<textarea id="cObservaciones" maxlength="300" rows="3"></textarea></label>
+</div>
+<div class="cultivo-actions">
+<button class="btn" type="submit" id="guardarCultivo">Guardar cultivo</button>
+<button class="btn btn-secondary" type="button" id="cancelarCultivo">Cancelar</button>
+</div>
+<p id="estadoEditor" role="status"></p>
+</form>
+</section>
+
+<section class="panel cultivo-panel">
+<h2>Cultivos registrados</h2>
+<div class="cultivo-grid filtros-cultivo">
+<label>Buscar
+<input id="buscarCultivo" placeholder="Nombre, distrito o provincia"></label>
+<label>Distrito
+<select id="filtroDistrito"><option value="">Todos</option></select></label>
+<label>Estado
+<select id="filtroActivo">
+<option value="">Todos</option>
+<option value="true">Activos</option>
+<option value="false">Desactivados</option>
+</select></label>
+<label>Riesgo
+<select id="filtroRiesgo">
+<option value="">Todos</option>
+<option>Activo</option>
+<option>En riesgo</option>
+<option>Crítico</option>
+</select></label>
+</div>
+<div class="cultivo-actions">
+<button class="btn btn-secondary" id="recargarCultivos">Actualizar</button>
+</div>
+<p id="estadoCultivos" role="status"></p>
+<div class="historial-scroll">
+<table class="historial-table">
+<thead><tr>
+<th>Cultivo</th><th>Ubicacion</th><th>Area (ha)</th>
+<th>Arboles</th><th>Riesgo</th><th>Estado</th><th>Acciones</th>
+</tr></thead>
+<tbody id="filasCultivos"></tbody>
+</table>
+</div>
+<div class="cultivo-actions">
+<button class="btn btn-secondary" id="prevCultivos">Anterior</button>
+<span id="paginaCultivos">Pagina 1</span>
+<button class="btn btn-secondary" id="nextCultivos">Siguiente</button>
+</div>
+</section>
+</section>
+</main>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script><script type="module">import("./js/sesion.js").catch(()=>{document.getElementById("estadoSesion").textContent="No se pudo conectar con Firebase. Revisa Internet y recarga la página.";});</script></body></html>

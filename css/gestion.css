@@ -1,0 +1,8 @@
+#vistaGestion[hidden],#vistaGestion [hidden]{display:none!important}
+#vistaGestion .btn{width:auto}
+#vistaGestion td .btn{margin:3px}
+#vistaGestion textarea{resize:vertical}
+.gestion-aviso{font-size:13px;color:#527065;margin:8px 0}
+.gestion-buscar{width:100%;max-width:420px;padding:11px;border:1px solid #cfe5d9;border-radius:10px}
+#sectorId{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cfe5d9;border-radius:10px;background:white}
+#vistaGestion td{white-space:normal;overflow-wrap:anywhere}

@@ -1,0 +1,118 @@
+#vistaAdministracion[hidden]{display:none!important}
+
+.admin-fila{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ padding:15px 0;
+ border-bottom:1px solid #e1eee6;
+ overflow-wrap:anywhere
+}
+
+.admin-fila span{color:#527065}
+.admin-fila strong{color:#174b35;text-align:right;min-width:0}
+
+.admin-enlace{
+ display:block;
+ padding:14px;
+ margin:10px 0;
+ border-radius:10px;
+ background:#e4f5eb;
+ color:#08633e;
+ text-decoration:none;
+ font-weight:700
+}
+
+.admin-preferencia{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:18px 0
+}
+
+.admin-preferencia input{
+ width:20px;
+ height:20px
+}
+
+html,body{width:100%;max-width:100%;margin:0}
+
+#appPrivada{
+ width:100%;
+ max-width:100%;
+ display:grid;
+ grid-template-columns:250px minmax(0,1fr)
+}
+
+#appPrivada[hidden]{display:none!important}
+
+#appPrivada>.content{
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ margin:0;
+ container-type:inline-size
+}
+
+#appPrivada .sidebar{
+ width:100%;
+ max-width:100%;
+ min-width:0
+}
+
+.main,.topbar,.diagnostico-hero,
+.phase-note,.mode-rail,.summary-card,
+.resume-panel,.steps,.grid,.panel{
+ min-width:0;
+ max-width:100%
+}
+
+.topbar{flex-wrap:wrap}
+.topbar>div{min-width:0}
+.diagnostico-hero{flex-wrap:wrap}
+.hero-actions{flex-wrap:wrap;max-width:100%}
+.mode-tab{min-width:0}
+.metric{min-width:0}
+.metric>div{min-width:0;overflow-wrap:anywhere}
+.summary-card>*,.steps>*{min-width:0}
+.historial-scroll{max-width:100%;overflow-x:auto}
+img{max-width:100%}
+select,input,textarea{max-width:100%}
+
+@container(max-width:1100px){
+ .mode-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid,.resume-panel{grid-template-columns:minmax(0,1fr)}
+ .summary-card{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@container(max-width:650px){
+ .summary-card,.mode-rail,.grid,.resume-panel{
+  grid-template-columns:minmax(0,1fr)
+ }
+ .steps{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ .main{padding:14px}
+ .admin-fila{align-items:flex-start;flex-direction:column;gap:7px}
+ .admin-fila strong{text-align:left}
+}
+
+body.mango-compacto .main{padding:12px}
+body.mango-compacto .panel{padding:14px}
+body.mango-compacto .menu a{min-height:40px}
+
+@media(max-width:900px){
+ #appPrivada{
+  grid-template-columns:220px minmax(0,1fr)
+ }
+}
+
+@media(max-width:760px){
+ #appPrivada{
+  grid-template-columns:minmax(0,1fr)
+ }
+ #appPrivada .sidebar.mobile-open{
+  width:min(85vw,270px)
+ }
+}

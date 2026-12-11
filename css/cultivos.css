@@ -1,0 +1,16 @@
+#vistaCultivos[hidden],#editorCultivo[hidden]{display:none!important}
+.cultivo-panel{margin-top:18px}
+.cultivo-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px}
+.cultivo-kpis .panel{display:grid;gap:12px;color:#527065}
+.cultivo-kpis strong{font-size:28px;color:#07834c}
+.cultivo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:16px 0}
+.cultivo-grid label{display:grid;gap:7px;color:#153d2d;font-weight:650}
+.cultivo-grid input,.cultivo-grid select,.cultivo-grid textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cfe5d9;border-radius:10px;background:white;font:inherit;color:#183d30}
+.cultivo-full{grid-column:1/-1}
+.filtros-cultivo{grid-template-columns:2fr 1fr 1fr 1fr}
+.cultivo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+#vistaCultivos .btn{width:auto;min-width:0}
+#vistaCultivos td .btn{margin:3px;white-space:normal}
+#estadoEditor,#estadoCultivos{overflow-wrap:anywhere}
+@media(max-width:800px){.filtros-cultivo{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cultivo-grid,.cultivo-kpis,.filtros-cultivo{grid-template-columns:1fr}}

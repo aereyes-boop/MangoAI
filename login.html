@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Login - MangoAI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #0f172a;
+            background: #f4fbf6;
+            overflow-x: hidden;
+        }
+
+        .login-page {
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 57% 43%;
+        }
+
+        .left-panel {
+            position: relative;
+            min-height: 100vh;
+            background-image: linear-gradient(90deg, rgba(2, 35, 22, .94) 0%, rgba(8, 58, 36, .84) 38%, rgba(8, 58, 36, .66) 70%, rgba(8, 58, 36, .55) 100%), url('img/mango-bg.jpg?v=200');
+            background-size: cover;
+            background-position: 26% center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+            .left-panel::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at 18% 35%, rgba(255,255,255,.10), transparent 28%), linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.45));
+                z-index: 1;
+            }
+
+            .left-panel::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 48%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(6, 45, 28, .65));
+                z-index: 1;
+            }
+
+        .vertical-text {
+            position: absolute;
+            top: 58px;
+            left: 62px;
+            z-index: 2;
+            color: #ffffff;
+            padding-left: 18px;
+            border-left: 5px solid #22c55e;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 7px;
+            line-height: 2;
+            text-shadow: 0 4px 12px rgba(0,0,0,.35);
+        }
+
+        .left-content {
+            position: absolute;
+            left: 62px;
+            bottom: 60px;
+            z-index: 2;
+            width: 650px;
+            color: #ffffff;
+        }
+
+        .badge {
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.34);
+            backdrop-filter: blur(12px);
+            font-size: 15px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.20);
+        }
+
+        .badge-icon {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #22c55e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .left-content h1 {
+            margin: 0;
+            font-size: 55px;
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -1.2px;
+            text-shadow: 0 6px 18px rgba(0,0,0,.42);
+        }
+
+        .left-content p {
+            margin: 20px 0 0;
+            width: 570px;
+            font-size: 18px;
+            line-height: 1.55;
+            font-weight: 800;
+            color: #f8fafc;
+            text-shadow: 0 4px 14px rgba(0,0,0,.42);
+        }
+
+        .benefits {
+            display: flex;
+            gap: 34px;
+            margin-top: 35px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .benefit-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: rgba(34,197,94,.15);
+            border: 2px solid rgba(34,197,94,.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.22);
+        }
+
+        .benefit-text {
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .left-footer {
+            margin-top: 34px;
+            font-size: 14px;
+            font-weight: 800;
+            color: rgba(255,255,255,.82);
+        }
+
+        .signature {
+            position: absolute;
+            z-index: 2;
+            right: 62px;
+            bottom: 54px;
+            color: rgba(255,255,255,.90);
+            text-align: center;
+            font-size: 25px;
+            line-height: 1.25;
+            font-family: 'Segoe Script', 'Brush Script MT', cursive;
+            font-style: italic;
+            transform: rotate(-7deg);
+            text-shadow: 0 4px 13px rgba(0,0,0,.35);
+        }
+
+            .signature::after {
+                content: "";
+                display: block;
+                width: 160px;
+                height: 4px;
+                margin: 12px auto 0;
+                border-radius: 999px;
+                background: #a3e635;
+            }
+
+        .right-panel {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 42px;
+            background: radial-gradient(circle at 102% -3%, rgba(46,125,50,.17), transparent 26%), radial-gradient(circle at 4% 93%, rgba(34,197,94,.15), transparent 24%), linear-gradient(180deg, #fbfffd, #f1faf4);
+            overflow: hidden;
+        }
+
+            .right-panel::before {
+                content: "";
+                position: absolute;
+                width: 210px;
+                height: 210px;
+                top: -70px;
+                right: -55px;
+                border-radius: 100% 0 100% 0;
+                background: rgba(46,125,50,.12);
+                transform: rotate(20deg);
+            }
+
+            .right-panel::after {
+                content: "";
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                bottom: 48px;
+                left: -45px;
+                border-radius: 100% 0 100% 0;
+                background: rgba(34,197,94,.13);
+                transform: rotate(22deg);
+            }
+
+        .login-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 520px;
+            padding: 44px 46px 34px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.94);
+            border: 1px solid #e5edf3;
+            box-shadow: 0 25px 65px rgba(15, 23, 42, .13);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            color: #157033;
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: -.9px;
+        }
+
+            .brand-title .mango {
+                font-size: 44px;
+                filter: drop-shadow(0 5px 7px rgba(0,0,0,.13));
+            }
+
+        .brand-subtitle {
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.45;
+            font-weight: 700;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .welcome h2 {
+                margin: 0;
+                font-size: 31px;
+                font-weight: 900;
+                color: #0f172a;
+            }
+
+            .welcome p {
+                margin: 10px 0 0;
+                color: #64748b;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+        .alert {
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 14px;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 15px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 57px;
+            border: 1px solid #cbd5e1;
+            border-radius: 15px;
+            background: #f8fafc;
+            padding: 0 48px;
+            color: #0f172a;
+            font-size: 15px;
+            font-weight: 800;
+            outline: none;
+            transition: .2s;
+        }
+
+            .input-box input:focus {
+                border-color: #2e7d32;
+                background: #ffffff;
+                box-shadow: 0 0 0 4px rgba(46,125,50,.13);
+            }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 6px 0 28px;
+            font-size: 15px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #0f172a;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+            .remember input {
+                width: 18px;
+                height: 18px;
+                accent-color: #2e7d32;
+            }
+
+        .forgot {
+            color: #166534;
+            text-decoration: none;
+            font-weight: 900;
+        }
+
+            .forgot:hover {
+                text-decoration: underline;
+            }
+
+        .btn-login {
+            width: 100%;
+            height: 60px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2f8d3c, #0f7035);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 14px 28px rgba(46,125,50,.34);
+            transition: .2s;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-1px);
+                background: linear-gradient(135deg, #256d32, #0b5f2d);
+                box-shadow: 0 18px 34px rgba(46,125,50,.40);
+            }
+
+        .secure-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0 18px;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+            .secure-line::before,
+            .secure-line::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: #e2e8f0;
+            }
+
+        .footer {
+            text-align: center;
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+            .footer span {
+                color: #166534;
+                font-weight: 900;
+            }
+
+        .innovation {
+            position: absolute;
+            right: 58px;
+            bottom: 38px;
+            color: #64748b;
+            text-align: right;
+            font-size: 18px;
+            line-height: 1.25;
+            font-weight: 900;
+            font-style: italic;
+            z-index: 1;
+        }
+
+            .innovation::after {
+                content: "";
+                display: block;
+                width: 90px;
+                height: 4px;
+                background: #22c55e;
+                border-radius: 999px;
+                margin: 10px 0 0 auto;
+            }
+
+        @media (max-width: 1200px) {
+            .login-page {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                min-height: 460px;
+            }
+
+            .right-panel {
+                min-height: auto;
+                padding: 45px 24px;
+            }
+
+            .left-content {
+                left: 40px;
+                right: 40px;
+                bottom: 45px;
+                width: auto;
+            }
+
+                .left-content h1 {
+                    font-size: 40px;
+                }
+
+                .left-content p {
+                    width: auto;
+                }
+
+            .signature,
+            .innovation {
+                display: none;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .vertical-text {
+                display: none;
+            }
+
+            .left-panel {
+                min-height: 390px;
+            }
+
+            .left-content {
+                left: 24px;
+                right: 24px;
+                bottom: 30px;
+            }
+
+                .left-content h1 {
+                    font-size: 33px;
+                }
+
+                .left-content p {
+                    font-size: 15px;
+                }
+
+            .benefits {
+                display: none;
+            }
+
+            .login-card {
+                padding: 34px 24px 28px;
+                border-radius: 23px;
+            }
+
+            .brand-title {
+                font-size: 32px;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+
+            .options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+<style>[hidden]{display:none!important}.btn-login:disabled{opacity:.55;cursor:wait}.alert.info{background:#e8f5ec;color:#14532d}@media(min-width:1201px){.left-content{width:min(650px,calc(100% - 124px))}.left-content p{max-width:100%}.signature{display:none}}@media(max-width:650px){.left-panel{min-height:360px}.right-panel{padding:22px 14px}.left-content{bottom:24px}.left-content h1{font-size:30px}}</style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <section class="left-panel">
+
+            <div class="vertical-text">
+                Agricultura<br />
+                inteligente<br />
+                para un mejor<br />
+                futuro
+            </div>
+
+            <div class="left-content">
+
+                <div class="badge">
+                    <span class="badge-icon">🌿</span>
+                    Proyecto de Identificación de Plagas
+                </div>
+
+                <h1>
+                    Monitoreo inteligente<br />
+                    de cultivos de mango
+                </h1>
+
+                <p>
+                    Registro, análisis y detección preventiva de plagas mediante inteligencia artificial.
+                </p>
+
+                <div class="benefits">
+                    <div class="benefit">
+                        <div class="benefit-icon">🌱</div>
+                        <div class="benefit-text">
+                            Cultivos<br />
+                            más saludables
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">📊</div>
+                        <div class="benefit-text">
+                            Mejores<br />
+                            decisiones
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">🛡️</div>
+                        <div class="benefit-text">
+                            Producción<br />
+                            sostenible
+                        </div>
+                    </div>
+                </div>
+
+                <div class="left-footer">
+                    MangoAI&nbsp;&nbsp; | &nbsp;&nbsp;Tecnología al servicio del campo
+                </div>
+
+            </div>
+
+            <div class="signature">
+                Un campo<br />
+                más saludable<br />
+                también es posible
+            </div>
+
+        </section>
+
+        <section class="right-panel">
+
+            <div class="login-card">
+
+                <div class="brand">
+                    <div class="brand-title">
+                        <span class="mango">🥭</span>
+                        MangoAI
+                    </div>
+
+                    <div class="brand-subtitle">
+                        Sistema inteligente para la identificación<br />
+                        de plagas en cultivos de mango
+                    </div>
+                </div>
+
+                <div class="welcome">
+                    <h2>Bienvenido nuevamente</h2>
+                    <p>Ingresa tus credenciales para acceder al sistema.</p>
+                </div>
+
+                <div id="loginStatus" class="alert" role="status" aria-live="polite">Conectando con Firebase…</div>
+<form id="loginForm" method="post" action="login.html">
+
+                    <div class="form-group">
+                        <label for="correoInput">Correo electrónico</label>
+                        <div class="input-box">
+                            <span class="input-icon">✉</span>
+                            <input type="email"
+                                   id="correoInput" name="Correo"
+                                   
+                                   placeholder="Tu correo electrónico"
+                                   autocomplete="email"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordInput">Contraseña</label>
+                        <div class="input-box">
+                            <span class="input-icon">🔒</span>
+                            <input id="passwordInput"
+                                   type="password"
+                                   name="Clave"
+                                   placeholder="Ingrese su contraseña"
+                                   autocomplete="current-password"
+                                   required />
+                            <button type="button" class="password-toggle" onclick="togglePassword()">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="options"><span>Acceso para usuarios autorizados.</span></div>
+
+                    <button id="loginBtn" type="submit" class="btn-login" disabled>
+                        Iniciar sesión →
+                    </button>
+
+                </form>
+
+                <div class="secure-line">
+                    Acceso seguro
+                </div>
+
+                <div class="footer">
+                    © 2026 <span>MangoAI</span> | Identificación de Plagas
+                </div>
+
+            </div>
+
+            <div class="innovation">
+                Innovación<br />
+                en la agricultura
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById("passwordInput");
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+
+<script type="module">import("./js/login.js").catch(()=>{document.getElementById("loginStatus").textContent="No se pudo cargar Firebase. Revisa tu conexión a Internet y recarga la página.";});</script>
+</body>
+</html>

@@ -25,7 +25,9 @@ try {
       document.getElementById('usuarioRol').textContent=perfil.rol;
       if(!loaded){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='js/diagnostico.js';script.onload=resolve;script.onerror=reject;document.body.append(script);});loaded=true;}
       if(current!==generation || auth.currentUser?.uid!==user.uid) return;
-      status.hidden=true;app.hidden=false;
-    }catch(e){if(current!==generation)return; lock('No se pudo verificar el perfil de administrador. '); const retry=document.createElement('button');retry.textContent='Cerrar sesión y volver al login';retry.onclick=leave;status.append(retry);}
+status.hidden = true;
+app.hidden = false;
+document.querySelector('.menu a[href="#dashboard"]')?.click();
+window.scrollTo(0, 0);    }catch(e){if(current!==generation)return; lock('No se pudo verificar el perfil de administrador. '); const retry=document.createElement('button');retry.textContent='Cerrar sesión y volver al login';retry.onclick=leave;status.append(retry);}
   },()=>lock('No fue posible comprobar la sesión. Recarga la página.'));
 }catch{lock('No fue posible conectar con Firebase. Recarga la página.');}
